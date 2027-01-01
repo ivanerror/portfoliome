@@ -20,7 +20,7 @@
 	--contact-fg: #f1f2ee;
 	--contact-muted: #b1b5b0;
 	--contact-line: #424746;
-	--grain-opacity: 0.025;
+	--grain-opacity: 0.05;
 }
 :root[data-theme='light'] {
 	color-scheme: light;
@@ -44,12 +44,44 @@
 	--contact-fg: #f1f2ee;
 	--contact-muted: #b8bdb5;
 	--contact-line: #51584e;
-	--grain-opacity: 0.018;
+	--grain-opacity: 0.04;
 }
 html,
 body {
 	background: var(--bg);
 	color: var(--fg);
+}
+/* Film grain: specks in the text color, so they show on the background and not on the text. */
+body::after {
+	content: '';
+	position: fixed;
+	inset: -64px;
+	z-index: 20;
+	pointer-events: none;
+	background: var(--fg);
+	opacity: var(--grain-opacity);
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 7 0 0 0 -3.9'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23g)'/%3E%3C/svg%3E");
+	animation: grain 0.8s steps(1) infinite;
+}
+@keyframes grain {
+	0% {
+		translate: 0 0;
+	}
+	16% {
+		translate: -38px 22px;
+	}
+	33% {
+		translate: 27px -49px;
+	}
+	50% {
+		translate: -14px -31px;
+	}
+	66% {
+		translate: 52px 40px;
+	}
+	83% {
+		translate: -57px 9px;
+	}
 }
 :root[data-motion='paused'] *,
 :root[data-motion='paused'] *::before,
