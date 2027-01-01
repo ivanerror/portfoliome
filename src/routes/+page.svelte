@@ -3,7 +3,9 @@
 	import AppearanceControls from '$lib/components/AppearanceControls.svelte';
 	import SystemGraphic from '$lib/components/SystemGraphic.svelte';
 	import ProjectVisual from '$lib/components/ProjectVisual.svelte';
+	import ContributionCalendar from '$lib/components/ContributionCalendar.svelte';
 	import { profile, projects, experience } from '$lib/portfolio';
+	let { data } = $props();
 	let monogram: HTMLDivElement;
 	const introText = 'I’m Gabriel Ivan, a software engineer turning complex problems into products that feel simple.';
 	let typedIntro = $state('');
@@ -240,6 +242,7 @@
 						</ul>
 					</article>{/each}
 			</div>
+			{#if data.contributions}<ContributionCalendar days={data.contributions} />{/if}
 			<div class="credentials">
 				<div>
 					<span class="section-index">FOUNDATIONS</span>
